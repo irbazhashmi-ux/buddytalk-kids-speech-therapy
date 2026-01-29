@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BuddyTalk - Fun Speech Therapy</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #f0f9ff;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .bouncy {
+            animation: bounce 3s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .mouth-move {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mouth 0.4s infinite ease-in-out; /* Slowed down to 0.4s */
+        }
+        @keyframes mouth {
+            0% { transform: scaleY(0.6) scaleX(1); } /* Slightly less closed */
+            50% { transform: scaleY(1.1) scaleX(1.05); } /* Slightly less open */
+            100% { transform: scaleY(0.6) scaleX(1); }
+        }
+        .head-idle {
+            animation: headMove 4s infinite ease-in-out;
+            transform-origin: center 100px;
+        }
+        @keyframes headMove {
+            0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+            50% { transform: rotate(1.5deg) translateY(3px); }
+        }
+        .float-shadow {
+            animation: shadowSize 3s infinite ease-in-out;
+        }
+        @keyframes shadowSize {
+            0%, 100% { transform: scale(1); opacity: 0.2; }
+            50% { transform: scale(0.8); opacity: 0.1; }
+        }
+        /* New animation for visual aid image */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        /* New Blinking Animation */
+        @keyframes blink {
+            0%, 20%, 22%, 100% { transform: scaleY(1); } /* Eyes open */
+            21% { transform: scaleY(0.1); } /* Brief blink, almost closed */
+        }
+        .blink-animation {
+            animation: blink 5s infinite step-end; /* Infrequent, sharp blink */
+            transform-origin: center center; /* Ensure scaling is from the center of the circle */
+        }
+        /* New Arm Idle Animation */
+        @keyframes armIdle {
+            0%, 100% { transform: translateY(0) rotate(0deg) translateX(0); } /* Start/End at neutral */
+            15% { transform: translateY(-4px) rotate(-2deg) translateX(1px); } /* Slight lift, subtle right sway */
+            35% { transform: translateY(2px) rotate(1deg) translateX(-2px); }  /* Gentle drop, subtle left sway */
+            55% { transform: translateY(-3px) rotate(3deg) translateX(0); }   /* Lift with more rotation, centered */
+            75% { transform: translateY(5px) rotate(-1deg) translateX(2px); }  /* Deeper drop, subtle right sway */
+        }
+        .arm-idle-animation {
+            animation: armIdle 12s infinite ease-in-out; /* Slower, gentler arm movement for more natural idle */
+            transform-origin: 100px 148px; /* Approximate center of the avatar's upper body */
+        }
+        /* New Listening Pulse Animation */
+        @keyframes pulse-listen {
+            0%, 100% { transform: scale(0.8); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 0.9; }
+        }
+        .listening-pulse-animation {
+            animation: pulse-listen 1.5s infinite ease-in-out; /* Gentle and continuous pulse */
+            transform-origin: center center;
+        }
+        /* New Input Ripple Animation */
+        @keyframes inputRipplePulse {
+            0% { transform: scale(0.7); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .input-ripple-animation {
+            animation: inputRipplePulse 1.2s ease-out forwards; /* Matches the 1.2s timeout */
+        }
+        /* Mobile UI optimizations */
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>

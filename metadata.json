@@ -1,0 +1,7 @@
+{
+  "name": "BuddyTalk: Kids Speech Therapy",
+  "description": "An interactive speech therapy app for kids featuring a friendly avatar that encourages speech practice through real-time interaction, positive reinforcement, and customizable parental prompts.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
